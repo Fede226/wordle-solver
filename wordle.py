@@ -23,7 +23,7 @@ def filter_candidates(candidates, guess, feedback):
             possibles.append(w)
     return possibles
 
-# Return the list of all the possible wordle words in lower case
+# Return the list of all the possible wordle words in upper case
 def load_words(path):
     words = []
     with open(path) as f:
@@ -32,15 +32,28 @@ def load_words(path):
     return words
 
 
+def assist(words):
+    candidates = words
+    guess = "CRANE"
+    for attempt in range(6):
+        print("Play: ", guess, "Then type in capital the initials of the colors you got, ex: YYBGG")
+        first = input().upper()
+        if first == "GGGGG":
+            print("You won")
+            break
+        else:
+            candidates = filter_candidates(candidates, guess, first)
+            if len(candidates) == 0:
+                print("Error")
+                break
+            print(f"Remaining words: {len(candidates)}")
+            guess = candidates[0]
+
+
 
 def main():
-
-
-    words = ["CRANE", "CRATE", "CRAZE", "GRACE", "TRACE", "BRAKE"]
-    print(filter_candidates(words, "CRATE", "GGGBG"))  # ['CRANE', 'CRAZE']
-    print(filter_candidates(words, "TRACE", "BGGGG"))  # ['GRACE']
-    print(filter_candidates(words, "BRAKE", "BGGBG"))  # ['CRANE', 'CRATE', 'CRAZE', 'GRACE', 'TRACE']
-    print(filter_candidates(words, "CRATE", "BBBBB"))  # []
+    words = load_words("answers.txt")
+    assist(words)
 
 
 if __name__ == "__main__":
