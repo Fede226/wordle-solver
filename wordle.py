@@ -15,13 +15,22 @@ def get_feedback(guess, secret):
             bag.remove(guess[i])
     return "".join(result)
 
-
+# Returns a list of words that match the feedback of the guessed one
 def filter_candidates(candidates, guess, feedback):
     possibles = []
     for w in candidates:
         if get_feedback(guess, w) == feedback:
             possibles.append(w)
     return possibles
+
+# Return the list of all the possible wordle words in lower case
+def load_words(path):
+    words = []
+    with open(path) as f:
+        for line in f:
+            words.append(line.strip().upper())
+    return words
+
 
 
 def main():
