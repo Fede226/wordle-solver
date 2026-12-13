@@ -1,3 +1,4 @@
+# Returns G/Y/B feedback for a guess against a secret word
 def get_feedback(guess, secret):
     result = ["B", "B", "B", "B", "B"]
     bag = []
